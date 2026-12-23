@@ -1,0 +1,22 @@
+<% if @page.persisted? %>
+  <% content_for :page_css do %>
+    <style>
+      .direct_links { margin: 0 0 1em; font-size: 90%; }
+      .direct_links p { margin: 0 0 .3em; }
+      .direct_links .where { display: inline-block; min-width: 4em; }
+      .direct_links a { color: inherit; }
+    </style>
+  <% end %>
+  <% trail = direct_link_trail(@page) %>
+  <% separator = tag.span(" >> ", "aria-hidden": true) %>
+  <div class="direct_links">
+    <p class="site_links">
+      <span class="where"><%= t("radiant_direct_link.site") %></span>
+      <%= safe_join(trail.map { |page| link_to(page.breadcrumb, direct_link_url(page), title: direct_link_status(page)) }, separator) %>
+    </p>
+    <p class="admin_links">
+      <span class="where"><%= t("radiant_direct_link.admin") %></span>
+      <%= safe_join(trail.map { |page| link_to_if(direct_link_editable?(page), page.breadcrumb, edit_admin_page_path(page)) }, separator) %>
+    </p>
+  </div>
+<% end %>

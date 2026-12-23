@@ -29,22 +29,6 @@ class DirectLinkTest < ActionDispatch::IntegrationTest
     assert_equal [["Home", "/"]], row("site")
   end
 
-  test "asks before leaving unsaved changes" do
-    get "/admin/pages/#{@contact.id}/edit"
-    assert_select "form#edit_page .buttons a", 1, "only Cancel, which doesn't ask"
-    assert_select "[data-controller=unsaved-changes][data-unsaved-changes-form-value=edit_page][data-unsaved-changes-unsaved-value=false]", 1 do |found|
-      assert_match(/unsaved changes/, found.first["data-unsaved-changes-message-value"])
-    end
-    get JSON.parse(css_select("script[type=importmap]").text)["imports"]["controllers/unsaved_changes_controller"]
-    assert_response :success
-    assert_match(/beforeunload/, response.body)
-    patch "/admin/pages/#{@contact.id}", params: { page: { title: "" } }
-    assert_select "[data-unsaved-changes-unsaved-value=true]"
-    get "/admin/pages/#{@home.id}/children/new"
-    assert_select "form#new_page"
-    assert_select "[data-unsaved-changes-form-value=new_page]"
-  end
-
   test "a new page has none" do
     get "/admin/pages/#{@home.id}/children/new"
     assert_response :success

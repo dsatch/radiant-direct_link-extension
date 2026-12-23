@@ -26,14 +26,14 @@ second row as plain text.
 ## Pages that aren't published
 
 These link to the site's dev address, where Radiant shows pages whatever their
-status. It's the setting `dev.host` or, without one, `dev.` and the admin's own
-host name. That address has to lead to the site for the links to work.
+status. That's the setting `dev.host`. Without it they're plain text, unless the
+admin itself is being used at an address starting with `dev.`.
 
 ## Changes from the old extension
 
 * The editor has the breadcrumbs in place of the page's status as a link.
-* Without `dev.host`, the dev address of `www.example.org.nz` is
-  `dev.example.org.nz`. It was `dev.org.nz`.
+* Without `dev.host`, unpublished pages aren't links. They were links to an address
+  guessed from the site's, whether or not there was one.
 * Links to the dev address keep to https when the admin uses it.
 
 ## Tests

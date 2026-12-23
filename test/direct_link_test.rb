@@ -7,6 +7,7 @@ class DirectLinkTest < ActionDispatch::IntegrationTest
     @home = page("Home", slug: "/")
     @about = page("About <us>", parent: @home, slug: "about", status: 1)
     @contact = page("Contact", parent: @about)
+    Radiant::Config["dev.host"] = "dev.example.com"
     admin_sign_in
   end
 
@@ -52,17 +53,26 @@ class DirectLinkTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
-  test "the dev address" do
-    link = -> { get "/admin/pages/#{@about.id}/edit"; row("site").last.last }
+  test "the dev address is the setting, or the one in use" do
     Radiant::Config["dev.host"] = "preview.example.net"
-    assert_equal "http://preview.example.net/about/", link.call
+    get "/admin/pages/#{@about.id}/edit"
+    assert_equal "http://preview.example.net/about/", row("site").last.last
     Radiant::Config["dev.host"] = nil
-    { "www.example.org.nz" => "http://dev.example.org.nz/about/", "dev.example.org.nz" => "http://dev.example.org.nz/about/",
-      "localhost:3000" => "http://dev.localhost:3000/about/" }.each do |host, address|
-      host! host
-      admin_sign_in(host.tr(".:", ""))
-      assert_equal address, link.call, host
-    end
+    host! "dev.example.org.nz"
+    admin_sign_in("another")
+    get "/admin/pages/#{@about.id}/edit"
+    assert_equal "http://dev.example.org.nz/about/", row("site").last.last
+  end
+
+  test "without a dev address, unpublished pages aren't links to the site" do
+    Radiant::Config["dev.host"] = nil
+    get "/admin/pages/#{@contact.id}/edit"
+    assert_equal [["Home", "/"], ["Contact", "/about/contact/"]], row("site")
+    assert_select ".site_links span[title=Draft]", "About <us>"
+    assert_equal 3, row("admin").size
+    get "/admin/pages/#{@home.id}/children?level=0", xhr: true
+    status = Nokogiri::HTML5.fragment("<table>#{response.body}</table>").at_css("#page_#{@about.id} td.status")
+    assert_equal ["Draft", 0], [status.text.strip, status.css("a").size]
   end
 
   test "pages a user can't edit aren't links to the admin" do

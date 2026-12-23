@@ -1,9 +1,18 @@
 module RadiantDirectLink
   module LinksHelper
     # The page on the site or, if it isn't published, on the site's dev
-    # address, which shows pages whatever their status.
+    # address, which shows pages whatever their status. Nil without one.
     def direct_link_url(page)
-      page.published? ? page.path : "#{request.protocol}#{direct_link_dev_host}#{request.port_string}#{page.path}"
+      return page.path if page.published?
+
+      host = direct_link_dev_host
+      "#{request.protocol}#{host}#{request.port_string}#{page.path}" if host
+    end
+
+    # A link to the page there, or the text alone.
+    def direct_link_to(text, page, **options)
+      url = direct_link_url(page)
+      url ? link_to(text, url, data: { turbo: false }, **options) : tag.span(text, **options)
     end
 
     # The page and those above it, from the home page down.
@@ -24,9 +33,10 @@ module RadiantDirectLink
 
     private
 
+    # The setting, or the address in use if that's a dev one, as Radiant
+    # tells it.
     def direct_link_dev_host
-      host = request.host.delete_prefix("www.")
-      ::Radiant::Config["dev.host"].presence || (host.start_with?("dev.") ? host : "dev.#{host}")
+      ::Radiant::Config["dev.host"].presence || (request.host if request.host.start_with?("dev."))
     end
   end
 end

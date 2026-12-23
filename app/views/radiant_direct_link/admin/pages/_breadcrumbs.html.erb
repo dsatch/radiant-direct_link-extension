@@ -12,7 +12,7 @@
   <div class="direct_links">
     <p class="site_links">
       <span class="where"><%= t("radiant_direct_link.site") %></span>
-      <%= safe_join(trail.map { |page| link_to(page.breadcrumb, direct_link_url(page), title: direct_link_status(page), data: { turbo: false }) }, separator) %>
+      <%= safe_join(trail.map { |page| direct_link_to(page.breadcrumb, page, title: direct_link_status(page)) }, separator) %>
     </p>
     <p class="admin_links">
       <span class="where"><%= t("radiant_direct_link.admin") %></span>

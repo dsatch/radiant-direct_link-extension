@@ -29,6 +29,20 @@ class DirectLinkTest < ActionDispatch::IntegrationTest
     assert_equal [["Home", "/"]], row("site")
   end
 
+  test "asks before leaving unsaved changes" do
+    get "/admin/pages/#{@contact.id}/edit"
+    assert_select "form#edit_page"
+    assert_select ".direct_links[data-controller=direct-links][data-direct-links-form-value=edit_page][data-direct-links-unsaved-value=false]" do |row|
+      assert_match(/unsaved changes/, row.first["data-direct-links-message-value"])
+    end
+    script = JSON.parse(css_select("script[type=importmap]").text)["imports"]["controllers/direct_links_controller"]
+    get script
+    assert_response :success
+    assert_match(/editorsChanged/, response.body)
+    patch "/admin/pages/#{@contact.id}", params: { page: { title: "" } }
+    assert_select ".direct_links[data-direct-links-unsaved-value=true]"
+  end
+
   test "a new page has none" do
     get "/admin/pages/#{@home.id}/children/new"
     assert_response :success

@@ -9,14 +9,15 @@
   <% end %>
   <% trail = direct_link_trail(@page) %>
   <% separator = tag.span(" >> ", "aria-hidden": true) %>
-  <div class="direct_links">
+  <%= tag.div class: "direct_links", data: { controller: "direct-links", action: "click->direct-links#check", direct_links_form_value: "edit_page",
+                                         direct_links_unsaved_value: @page.errors.any?, direct_links_message_value: t("radiant_direct_link.unsaved") } do %>
     <p class="site_links">
       <span class="where"><%= t("radiant_direct_link.site") %></span>
-      <%= safe_join(trail.map { |page| link_to(page.breadcrumb, direct_link_url(page), title: direct_link_status(page)) }, separator) %>
+      <%= safe_join(trail.map { |page| link_to(page.breadcrumb, direct_link_url(page), title: direct_link_status(page), data: { turbo: false }) }, separator) %>
     </p>
     <p class="admin_links">
       <span class="where"><%= t("radiant_direct_link.admin") %></span>
       <%= safe_join(trail.map { |page| link_to_if(direct_link_editable?(page), page.breadcrumb, edit_admin_page_path(page)) }, separator) %>
     </p>
-  </div>
+  <% end %>
 <% end %>

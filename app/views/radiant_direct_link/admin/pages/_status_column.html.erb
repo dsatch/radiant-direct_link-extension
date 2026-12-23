@@ -1,5 +1,5 @@
 <% unless simple %>
   <td class="status">
-    <span class="status <%= page.status.name.downcase %>_status" title="<%= timestamp(page.published_at) if page.published_at %>"><%= link_to direct_link_status(page), direct_link_url(page), style: "color: inherit" %></span>
+    <span class="status <%= page.status.name.downcase %>_status" title="<%= timestamp(page.published_at) if page.published_at %>"><%= link_to direct_link_status(page), direct_link_url(page), style: "color: inherit", data: { turbo: false } %></span>
   </td>
 <% end %>

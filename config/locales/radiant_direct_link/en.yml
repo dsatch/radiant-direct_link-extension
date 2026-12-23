@@ -2,3 +2,4 @@ en:
   radiant_direct_link:
     site: "Site:"
     admin: "Admin:"
+    unsaved: "This page has unsaved changes. Leave without saving them?"

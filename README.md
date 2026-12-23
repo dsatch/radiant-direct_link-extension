@@ -17,6 +17,9 @@ their editors:
     Site:  Home >> About us >> Contact
     Admin: Home >> About us >> Contact
 
+With unsaved changes in the editor, the CKEditor extension's included, clicking one asks before
+leaving. Opening one in another tab doesn't.
+
 In the page tree, each page's status links to the page on the site.
 
 With the page permissions extension

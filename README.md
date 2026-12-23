@@ -17,8 +17,10 @@ their editors:
     Site:  Home >> About us >> Contact
     Admin: Home >> About us >> Contact
 
-With unsaved changes in the editor, the CKEditor extension's included, clicking one asks before
-leaving. Opening one in another tab doesn't.
+The editor asks before it's left with unsaved changes, the CKEditor extension's
+included: by any link, the browser's Back and Forward buttons, or closing or
+reloading the tab, when the browser asks in its own words. The form's Cancel link
+doesn't ask, and nor does opening a link in another tab.
 
 In the page tree, each page's status links to the page on the site.
 

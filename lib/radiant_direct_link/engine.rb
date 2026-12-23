@@ -31,6 +31,7 @@ module RadiantDirectLink
       node[column] = "#{VIEWS}/status_column" if column
       main = admin.page.edit.main
       main.insert((main.index("edit_header") || -1) + 1, "#{VIEWS}/breadcrumbs") unless main.include?("#{VIEWS}/breadcrumbs")
+      main << "#{VIEWS}/unsaved_changes" unless main.include?("#{VIEWS}/unsaved_changes")
     end
   end
 end

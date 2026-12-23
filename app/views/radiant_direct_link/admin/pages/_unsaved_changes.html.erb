@@ -1,0 +1,2 @@
+<%= tag.span hidden: true, data: { controller: "unsaved-changes", unsaved_changes_form_value: @page.new_record? ? "new_page" : "edit_page",
+                                   unsaved_changes_unsaved_value: @page.errors.any?, unsaved_changes_message_value: t("radiant_direct_link.unsaved") } %>

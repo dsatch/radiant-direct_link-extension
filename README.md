@@ -40,3 +40,7 @@ admin itself is being used at an address starting with `dev.`.
 
     bundle install
     bundle exec rake
+
+## Acknowledgements
+
+Arthur Gunn wrote the original, with work by udzura. Rails 8 version by Dean Satchell.

@@ -17,6 +17,9 @@ their editors:
     Site:  Home >> About us >> Contact
     Admin: Home >> About us >> Contact
 
+The heading has the page's id, as in "Edit Page 1234". Clicking the id copies it,
+to use in a tag such as `<r:find id="1234">` or a setting.
+
 In the page tree, each page's status links to the page on the site.
 
 With the page permissions extension
@@ -32,6 +35,7 @@ admin itself is being used at an address starting with `dev.`.
 ## Changes from the old extension
 
 * The editor has the breadcrumbs in place of the page's status as a link.
+* The page's id in the editor's heading is new.
 * Without `dev.host`, unpublished pages aren't links. They were links to an address
   guessed from the site's, whether or not there was one.
 * Links to the dev address keep to https when the admin uses it.

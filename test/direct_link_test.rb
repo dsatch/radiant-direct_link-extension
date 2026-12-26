@@ -30,6 +30,18 @@ class DirectLinkTest < ActionDispatch::IntegrationTest
     assert_equal [["Home", "/"]], row("site")
   end
 
+  test "the page's id is in the heading, to copy" do
+    get "/admin/pages/#{@contact.id}/edit"
+    assert_select "h1", 1
+    assert_match(/\AEdit Page\s+#{@contact.id}\z/, css_select("h1").text.strip)
+    assert_select "h1 [data-controller=copy-id] button[type=button][data-action='copy-id#copy']", @contact.id.to_s
+    assert_match "controllers/copy_id_controller", css_select("script[type=importmap]").text
+    get "/admin/pages/#{@home.id}/children/new"
+    assert_equal "New Page", css_select("h1").text.strip
+    get "/admin/layouts/new"
+    assert_select "h1 .page_id", 0
+  end
+
   test "a new page has none" do
     get "/admin/pages/#{@home.id}/children/new"
     assert_response :success

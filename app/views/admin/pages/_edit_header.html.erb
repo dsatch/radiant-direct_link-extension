@@ -1,0 +1,12 @@
+<%# Radiant's own heading, with the page's id in it, which a click copies (Dean, 26 Dec 2026). A new page has none yet. %>
+<% heading = defaults["edit_header"] %>
+<% if @page.persisted? %>
+  <% id = capture do %>
+    <span data-controller="copy-id">
+      <button type="button" class="page_id" title="<%= t("radiant_direct_link.copy_id") %>" data-action="copy-id#copy" data-copy-id-target="id"><%= @page.id %></button>
+      <span class="copied" role="status" data-copy-id-target="status" data-copied="<%= t("radiant_direct_link.copied") %>" data-failed="<%= t("radiant_direct_link.not_copied") %>"></span>
+    </span>
+  <% end %>
+  <% heading = heading.sub("</h1>") { " #{id.strip}</h1>" }.html_safe %>
+<% end %>
+<%= heading %>

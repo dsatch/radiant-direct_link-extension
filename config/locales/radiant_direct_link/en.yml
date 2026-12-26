@@ -2,3 +2,6 @@ en:
   radiant_direct_link:
     site: "Site:"
     admin: "Admin:"
+    copy_id: "Copy this page's id"
+    copied: "Copied"
+    not_copied: "Selected, but not copied"

@@ -5,6 +5,10 @@
       .direct_links p { margin: 0 0 .3em; }
       .direct_links .where { display: inline-block; min-width: 4em; }
       .direct_links a { color: inherit; }
+      h1 .page_id { all: unset; cursor: pointer; border-bottom: 1px dotted; -webkit-user-select: text; user-select: text; }
+      h1 .page_id:hover { border-bottom-style: solid; }
+      h1 .page_id:focus-visible { outline: 2px solid; outline-offset: 2px; }
+      h1 .copied { font-size: 60%; font-weight: normal; margin-left: .5em; }
     </style>
   <% end %>
   <% trail = direct_link_trail(@page) %>

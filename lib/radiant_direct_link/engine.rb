@@ -11,6 +11,17 @@ module RadiantDirectLink
 
     VIEWS = "radiant_direct_link/admin/pages".freeze
 
+    initializer "radiant_direct_link.assets" do |app|
+      app.config.assets.paths << root.join("app/javascript")
+    end
+
+    initializer "radiant_direct_link.importmap", before: "importmap" do |app|
+      app.config.importmap.paths << root.join("config/importmap.rb")
+      app.config.importmap.cache_sweepers << root.join("app/javascript")
+    end
+
+    # The heading's page id needs nothing here: Radiant uses a partial of a
+    # region's name, admin/pages/_edit_header, in place of its own.
     config.to_prepare do
       ::Admin::PagesController.helper(LinksHelper)
       RadiantDirectLink::Engine.add_admin_regions

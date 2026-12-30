@@ -87,7 +87,7 @@ module RadiantDirectLink
     # As it's read, apart from Radius tags, which can be worth finding.
     def plain(html)
       html = html.gsub(%r{<(script|style)\b.*?</\1>}mi, " ").gsub(%r{<(?!/?r:)[^>]*>}, " ")
-      CGI.unescapeHTML(html).tr("\u00a0", " ").squish.unicode_normalize(:nfc)
+      Nokogiri::HTML4.fragment(html.gsub("<", "&lt;")).text.tr("\u00a0", " ").squish.unicode_normalize(:nfc)
     end
 
     def excerpt(text, place)

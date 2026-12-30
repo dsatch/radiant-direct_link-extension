@@ -65,6 +65,8 @@ class FinderTest < ActionDispatch::IntegrationTest
     assert_equal ["Macrocarpa /species/macrocarpa/ Dries well & saws easily"], find("saws easily", words: "1")
     assert_select "input[type=hidden][name=words]"
     assert_empty find("grey", words: "1"), "not in the page's code"
+    page("Fire", parent: @home, body: "It don&rsquo;t burn&nbsp;easily, says T&#333;mas")
+    assert_equal ["Fire"], titles("don’t burn easily tomas", words: true)
     assert_equal ["Tōtara"], titles("nga rakau", words: true)
     assert_equal ["Tōtara"], titles("r:children", words: true)
     assert_equal ["Macrocarpa", "Trials of macrocarpa"], titles("macrocarpa", words: true)

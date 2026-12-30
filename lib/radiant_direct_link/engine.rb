@@ -4,12 +4,20 @@ module RadiantDirectLink
   class Engine < Rails::Engine
     include Radiant::Extension
 
-    extension_name "Direct Link"
-    description    "Links from the page tree and the page editor to the page on the site."
+    extension_name "Page Finder"
+    description    "Finds pages in the admin, and links them to the site and the pages above them."
     version        RadiantDirectLink::VERSION
     url            "https://github.com/dsatch/radiant-direct_link-extension"
 
     VIEWS = "radiant_direct_link/admin/pages".freeze
+    BOX = "radiant_direct_link/admin/searches/box".freeze
+
+    # Ahead of Radiant's own, which would take "find" for a page's id.
+    initializer "radiant_direct_link.routes" do |app|
+      app.routes.prepend do
+        get "admin/pages/find", to: "radiant_direct_link/admin/searches#show", as: :admin_find_page
+      end
+    end
 
     initializer "radiant_direct_link.assets" do |app|
       app.config.assets.paths << root.join("app/javascript")
@@ -31,6 +39,7 @@ module RadiantDirectLink
       node = admin.page.index.node
       column = node.index("status_column")
       node[column] = "#{VIEWS}/status_column" if column
+      admin.page.index.add(:top, BOX) unless admin.page.index.top.include?(BOX)
       main = admin.page.edit.main
       main.insert((main.index("edit_header") || -1) + 1, "#{VIEWS}/breadcrumbs") unless main.include?("#{VIEWS}/breadcrumbs")
     end

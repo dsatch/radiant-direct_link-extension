@@ -1,14 +1,35 @@
-# Direct Link
+# Page Finder
 
-Links from the page admin of [Radiant CMS](https://github.com/radiant/radiant) to
-the pages on the site. This is
+Finds pages in the admin of [Radiant CMS](https://github.com/radiant/radiant), and
+links them to the site and to the pages above them. It was called Direct Link, and
+the gem still is. This is
 [radiant-direct_link-extension](https://github.com/gunn/radiant-direct_link-extension)
 for Radiant on Rails 8, as the gem `radiant_direct_link`. The old code is in
 `legacy/`.
 
     gem "radiant_direct_link", github: "dsatch/radiant-direct_link-extension", branch: "rails8"
 
-## What it adds
+## Finding a page
+
+Above the page list is a box, **Find a page**. It takes:
+
+* part of a title or address, in any order: `carpa trial` finds "Trials of
+  macrocarpa". Capitals and accents make no difference, so `totara` finds "Tōtara"
+* a page's id
+* an address copied from the browser
+
+The best match comes first, and drafts and hidden pages are found too. Each result
+opens the page's editor, and its status links to the page on the site. Up to 50
+pages are shown.
+
+**Look in the pages' text as well**, below the results, searches all the parts of
+every page, Radius tags included. It uses the saved pages, with nothing to set up.
+
+With the page permissions extension, somebody kept to their groups' pages sees the
+titles of the others, as in the page list, but can't open them from here, and isn't
+told what's in their text.
+
+## Links and breadcrumbs
 
 At the top of the page editor, two rows of breadcrumbs, from the home page down
 to the page itself. The first links to the pages on the site, the second to
@@ -36,6 +57,7 @@ admin itself is being used at an address starting with `dev.`.
 
 * The editor has the breadcrumbs in place of the page's status as a link.
 * The page's id in the editor's heading is new.
+* Finding a page is new.
 * Without `dev.host`, unpublished pages aren't links. They were links to an address
   guessed from the site's, whether or not there was one.
 * Links to the dev address keep to https when the admin uses it.
@@ -44,6 +66,10 @@ admin itself is being used at an address starting with `dev.`.
 
     bundle install
     bundle exec rake
+
+To run them on MySQL, name an empty database:
+
+    TEST_DATABASE_URL="trilogy://root@127.0.0.1/finder_test?encoding=utf8mb4" bundle exec rake
 
 ## Acknowledgements
 

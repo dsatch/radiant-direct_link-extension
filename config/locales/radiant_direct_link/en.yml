@@ -5,3 +5,13 @@ en:
     copy_id: "Copy this page's id"
     copied: "Copied"
     not_copied: "Selected, but not copied"
+    find:
+      title: "Find a page"
+      label: "Find a page:"
+      hint: "Title, address or id"
+      button: "Find"
+      none: "No page has “%{query}” in its title or address."
+      none_words: "No page has “%{query}” in its title, address or text."
+      more: "Only the first %{count} are shown. Add another word to narrow it down."
+      words: "Look in the pages' text as well"
+      all: "All pages"

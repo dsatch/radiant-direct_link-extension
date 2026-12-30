@@ -1,0 +1,12 @@
+<%# On the page list, and above what was found. %>
+<% query = @finder&.query %>
+<style>
+  .find_page { padding: 0.8em 20px; background: #f4f4f4; border-bottom: 1px solid #ddd; }
+  .find_page input[type=search] { width: 22em; max-width: 100%; box-sizing: border-box; font-size: 1em; padding: 0.3em; }
+</style>
+<%= form_with url: admin_find_page_path, method: :get, class: "find_page", role: "search" do %>
+  <%= label_tag :find_page_q, t("radiant_direct_link.find.label") %>
+  <%= search_field_tag :q, query, id: "find_page_q", maxlength: RadiantDirectLink::Finder::LONGEST, placeholder: t("radiant_direct_link.find.hint") %>
+  <%= hidden_field_tag :words, "1", id: nil if params[:words] == "1" %>
+  <%= button_tag t("radiant_direct_link.find.button"), type: "submit", name: nil, class: "button" %>
+<% end %>

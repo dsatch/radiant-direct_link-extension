@@ -1,0 +1,45 @@
+<% words = "radiant_direct_link.find" %>
+<% @page_title = t("#{words}.title") + " - " + default_page_title %>
+<% body_classes.delete("reversed") %><%# Radiant's edit forms' grey %>
+<style>
+  body:has(.found_pages) { background-color: #fff; }
+  .found_pages { line-height: 1.5; }
+  .found_pages .soft { color: #595959; }
+  .found_pages .scroll { overflow-x: auto; }
+  .found_pages td { vertical-align: top; }
+  .found_pages td.name .soft { font-weight: normal; overflow-wrap: anywhere; }
+</style>
+<div class="outset"><%= render "radiant_direct_link/admin/searches/box" %></div>
+
+<div class="found_pages">
+  <% found = @finder.results %>
+  <% if found.empty? %>
+    <p id="none"><%= t("#{words}.none#{'_words' if params[:words] == '1'}", query: @finder.query) %></p>
+  <% else %>
+    <div class="scroll">
+      <table class="index">
+        <thead><tr><th class="name"><%= t("page") %></th><th class="status"><%= t("status") %></th></tr></thead>
+        <tbody>
+          <% found.each do |item| %>
+            <% page = item.page %>
+            <tr id="found_<%= page.id %>">
+              <td class="name">
+                <%= link_to_if direct_link_editable?(page), page.title, edit_admin_page_path(page) %><br>
+                <span class="soft"><%= page.path %></span>
+                <% if item.excerpt %><br><span class="soft excerpt"><%= item.excerpt %></span><% end %>
+              </td>
+              <td class="status">
+                <span class="status <%= page.status.name.downcase %>_status"><%= direct_link_to direct_link_status(page), page, style: "color: inherit" %></span>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <% if @finder.more? %><p id="more"><%= t("#{words}.more", count: RadiantDirectLink::Finder::MOST) %></p><% end %>
+  <% end %>
+  <p>
+    <% unless params[:words] == "1" %><%= link_to t("#{words}.words"), admin_find_page_path(q: @finder.query, words: "1"), id: "look_in_words" %> &middot; <% end %>
+    <%= link_to t("#{words}.all"), admin_pages_path %>
+  </p>
+</div>

@@ -9,6 +9,20 @@ module RadiantDirectLink
       "#{request.protocol}#{host}#{request.port_string}#{page.path}" if host
     end
 
+    # What to give a link to a page in some text: Radius tags with its id, so
+    # it still works when the page moves. The page permissions extension
+    # keeps some users from adding tags, and r:find doesn't find a virtual
+    # page, so those are given the address.
+    def direct_link_address(page)
+      return page.path if page.virtual? || !direct_link_tags?
+
+      "<r:find id='#{page.id}'><r:path/></r:find>"
+    end
+
+    def direct_link_tags?
+      current_user.admin? || current_user.designer? || !::Page.method_defined?(:editable_by_reader?)
+    end
+
     # A link to the page there, or the text alone.
     def direct_link_to(text, page, **options)
       url = direct_link_url(page)

@@ -49,6 +49,43 @@ class FinderTest < ActionDispatch::IntegrationTest
     assert_equal ["Kauri Club"], titles("/")
   end
 
+  test "as JSON, for an editor's links" do
+    get "/admin/pages/find.json", params: { q: "macro" }
+    assert_equal "application/json", response.media_type
+    first, second = response.parsed_body["pages"]
+    assert_equal({ "id" => @macrocarpa.id, "title" => "Macrocarpa", "path" => "/species/macrocarpa/",
+                   "href" => "<r:find id='#{@macrocarpa.id}'><r:path/></r:find>" }, first)
+    assert_equal ["Trials of macrocarpa", "Draft"], second.values_at("title", "status")
+    get "/admin/pages/find.json", params: { q: @totara.id }
+    assert_equal @totara.id, response.parsed_body["pages"].first["id"]
+    get "/admin/pages/find.json", params: { q: " " }
+    assert_equal({ "pages" => [] }, response.parsed_body)
+  end
+
+  test "a link still works when its page moves" do
+    link = %(<a href="<r:find id='#{@macrocarpa.id}'><r:path/></r:find>#top">Macrocarpa</a>)
+    assert_equal %(<a href="/species/macrocarpa/#top">Macrocarpa</a>), render_tags(@home, link)
+    @macrocarpa.update!(parent: @home, slug: "conifer")
+    assert_equal %(<a href="/conifer/#top">Macrocarpa</a>), render_tags(@home, link)
+  end
+
+  test "somebody who can't add tags is given the page's address" do
+    Page.define_method(:editable_by_reader?) { |_| false }
+    href = -> { get("/admin/pages/find.json", params: { q: "totara" }) && response.parsed_body["pages"].first["href"] }
+    assert_match "<r:find", href.call, "an administrator"
+    admin_sign_in("editor", admin: false)
+    assert_equal "/species/totara/", href.call
+  ensure
+    Page.remove_method(:editable_by_reader?)
+  end
+
+  test "nobody signed out can search" do
+    get "/admin/logout"
+    get "/admin/pages/find.json", params: { q: "macro" }
+    assert_no_match "Macrocarpa", response.body
+    refute_equal 200, response.status
+  end
+
   test "the best match comes first" do
     page("Pine", parent: @home)
     page("Pine nuts", parent: @home, slug: "nuts")

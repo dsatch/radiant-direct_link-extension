@@ -29,6 +29,9 @@ With the page permissions extension, somebody kept to their groups' pages sees t
 titles of the others, as in the page list, but can't open them from here, and isn't
 told what's in their text.
 
+The [CKEditor extension](https://github.com/dsatch/radiant-ck_editor_filter-extension)
+uses the same search for its link button. It's at `/admin/pages/find.json?q=`.
+
 ## Links and breadcrumbs
 
 At the top of the page editor, two rows of breadcrumbs, from the home page down

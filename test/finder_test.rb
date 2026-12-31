@@ -54,6 +54,7 @@ class FinderTest < ActionDispatch::IntegrationTest
     assert_equal "application/json", response.media_type
     first, second = response.parsed_body["pages"]
     assert_equal({ "id" => @macrocarpa.id, "title" => "Macrocarpa", "path" => "/species/macrocarpa/",
+                   "parts" => @macrocarpa.parts.map(&:name),
                    "href" => "<r:find id='#{@macrocarpa.id}'><r:path/></r:find>" }, first)
     assert_equal ["Trials of macrocarpa", "Draft"], second.values_at("title", "status")
     get "/admin/pages/find.json", params: { q: @totara.id }

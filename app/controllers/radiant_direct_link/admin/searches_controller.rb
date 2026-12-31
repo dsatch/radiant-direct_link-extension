@@ -20,6 +20,7 @@ module RadiantDirectLink
 
       def found(page)
         { id: page.id, title: page.title, path: page.path, href: helpers.direct_link_address(page),
+          parts: page.parts.map(&:name),
           status: (helpers.direct_link_status(page) unless page.published?) }.compact
       end
     end

@@ -1,9 +1,11 @@
 <% if @page.persisted? %>
   <% content_for :page_css do %>
     <style>
-      .direct_links { margin: 0 0 1em; font-size: 90%; }
-      .direct_links p { margin: 0 0 .3em; }
-      .direct_links .where { display: inline-block; min-width: 4em; }
+      .direct_links { display: flex; margin: 0 0 1em; font-size: 90%; line-height: 1.6; }
+      .direct_links .where { flex: none; min-width: 4em; }
+      .direct_links .trail { display: flex; flex-wrap: wrap; min-width: 0; }
+      .direct_links .where span, .direct_links .id, .direct_links .title { display: flex; }
+      .direct_links .separator { flex: 1; text-align: center; padding: 0 .5em; }
       .direct_links a { color: inherit; }
       h1 .page_id { all: unset; cursor: pointer; border-bottom: 1px dotted; -webkit-user-select: text; user-select: text; }
       h1 .page_id:hover { border-bottom-style: solid; }
@@ -12,16 +14,21 @@
     </style>
   <% end %>
   <% trail = direct_link_trail(@page) %>
-  <% separator = tag.span(" >> ", "aria-hidden": true) %>
-  <div class="direct_links">
-    <p class="site_links">
-      <span class="where"><%= t("radiant_direct_link.site") %></span>
-      <%= safe_join(trail.map { |page| direct_link_to(page.breadcrumb, page, title: direct_link_status(page)) }, separator) %>
-    </p>
-    <%# Ids, as the titles are in the row above (Dean, 2 Jan 2027). %>
-    <p class="admin_links" data-controller="select-id">
-      <span class="where"><%= t("radiant_direct_link.admin") %></span>
-      <%= safe_join(trail.map { |page| direct_link_id(page) }, separator) %>
-    </p>
+  <%# A column for each page, its id above its title (Dean, 2 Jan 2027). The
+      separator takes the space that's left, so it's midway between two ids. %>
+  <div class="direct_links" data-controller="select-id">
+    <div class="where">
+      <span><%= t("radiant_direct_link.admin") %></span>
+      <span><%= t("radiant_direct_link.site") %></span>
+    </div>
+    <div class="trail">
+      <% trail.each do |page| %>
+        <% separator = page == trail.last ? "" : tag.span(">>", class: "separator", "aria-hidden": true) %>
+        <div class="step">
+          <div class="id"><%= direct_link_id(page) %><%= separator %></div>
+          <div class="title"><%= direct_link_to(page.breadcrumb, page, title: direct_link_status(page)) %><%= separator %></div>
+        </div>
+      <% end %>
+    </div>
   </div>
 <% end %>

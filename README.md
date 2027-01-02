@@ -35,11 +35,11 @@ uses the same search for its link button. It's at `/admin/pages/find.json?q=`.
 ## Links and breadcrumbs
 
 At the top of the page editor, two rows of breadcrumbs, from the home page down
-to the page itself. The first has their titles, and links to the pages on the site. The
-second has their ids, and links to their editors:
+to the page itself. The first has their ids, and links to their editors. Below each id
+is the page's title, which links to the page on the site:
 
+    Admin: 1    >> 12       >> 34
     Site:  Home >> About us >> Contact
-    Admin: 1 >> 12 >> 34
 
 Right click an id and choose **Copy** in the browser's menu to copy it. Pointing at
 one shows the page's title.
@@ -51,7 +51,7 @@ In the page tree, each page's status links to the page on the site.
 
 With the page permissions extension
 (`radiant_page_reader_group_permissions`), a page the user can't edit is in the
-second row as plain text.
+first row as plain text.
 
 ## Pages that aren't published
 

@@ -20,9 +20,13 @@ class DirectLinkTest < ActionDispatch::IntegrationTest
     get "/admin/pages/#{@contact.id}/edit"
     assert_response :success
     assert_equal [["Home", "/"], ["About <us>", "http://dev.example.com/about/"], ["Contact", "/about/contact/"]], row("site")
-    assert_equal [@home, @about, @contact].map { [_1.breadcrumb, "/admin/pages/#{_1.id}/edit"] }, row("admin")
+    assert_equal [@home, @about, @contact].map { [_1.id.to_s, "/admin/pages/#{_1.id}/edit"] }, row("admin")
+    assert_equal ["Home", "About <us>", "Contact"], css_select(".admin_links a").map { _1["title"] }
+    assert_select ".admin_links[data-controller=select-id] a[data-action='contextmenu->select-id#select']", 3
+    assert_match "controllers/select_id_controller", css_select("script[type=importmap]").text
     assert_equal %w[Published Draft Published], css_select(".site_links a").map { _1["title"] }
-    assert_match(/Home\s*>>\s*About <us>\s*>>\s*Contact/, css_select(".admin_links").text)
+    assert_match(/Home\s*>>\s*About <us>\s*>>\s*Contact/, css_select(".site_links").text)
+    assert_match(/#{@home.id}\s*>>\s*#{@about.id}\s*>>\s*#{@contact.id}/, css_select(".admin_links").text)
     assert_select "h1 + .direct_links"
     assert_select "head style", /direct_links/
     assert_no_match(/\.direct_links/, css_select("body").text)
@@ -95,9 +99,9 @@ class DirectLinkTest < ActionDispatch::IntegrationTest
     Object.const_set(:RadiantReader, reader)
     admin_sign_in("branch", admin: false)
     get "/admin/pages/#{@contact.id}/edit"
-    assert_equal ["Contact"], row("admin").map(&:first)
+    assert_equal [editable.to_s], row("admin").map(&:first)
     assert_equal 3, row("site").size
-    assert_match(/Home\s*>>\s*About/, css_select(".admin_links").text)
+    assert_equal [@home, @about].map { [_1.id.to_s, _1.title] }, css_select(".admin_links span[data-action]").map { [_1.text, _1["title"]] }
   ensure
     Page.remove_method(:editable_by_reader?)
     Object.send(:remove_const, :RadiantReader)

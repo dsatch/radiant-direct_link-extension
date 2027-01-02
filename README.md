@@ -35,11 +35,14 @@ uses the same search for its link button. It's at `/admin/pages/find.json?q=`.
 ## Links and breadcrumbs
 
 At the top of the page editor, two rows of breadcrumbs, from the home page down
-to the page itself. The first links to the pages on the site, the second to
-their editors:
+to the page itself. The first has their titles, and links to the pages on the site. The
+second has their ids, and links to their editors:
 
     Site:  Home >> About us >> Contact
-    Admin: Home >> About us >> Contact
+    Admin: 1 >> 12 >> 34
+
+Right click an id and choose **Copy** in the browser's menu to copy it. Pointing at
+one shows the page's title.
 
 The heading has the page's id, as in "Edit Page 1234". Clicking the id copies it,
 to use in a tag such as `<r:find id="1234">` or a setting.

@@ -43,6 +43,13 @@ module RadiantDirectLink
       page.editable_by_reader?(RadiantReader::Reader.for_user(current_user))
     end
 
+    # The page's id, as a link to its editor if the user can edit it. Its title
+    # shows when it's pointed at, and a right click selects it to copy.
+    def direct_link_id(page)
+      options = { title: page.title, data: { action: "contextmenu->select-id#select" } }
+      direct_link_editable?(page) ? link_to(page.id, edit_admin_page_path(page), **options) : tag.span(page.id, **options)
+    end
+
     def direct_link_status(page) = t(page.status.name.downcase, default: page.status.name)
 
     private

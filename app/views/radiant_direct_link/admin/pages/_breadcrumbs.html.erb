@@ -18,9 +18,10 @@
       <span class="where"><%= t("radiant_direct_link.site") %></span>
       <%= safe_join(trail.map { |page| direct_link_to(page.breadcrumb, page, title: direct_link_status(page)) }, separator) %>
     </p>
-    <p class="admin_links">
+    <%# Ids, as the titles are in the row above (Dean, 2 Jan 2027). %>
+    <p class="admin_links" data-controller="select-id">
       <span class="where"><%= t("radiant_direct_link.admin") %></span>
-      <%= safe_join(trail.map { |page| link_to_if(direct_link_editable?(page), page.breadcrumb, edit_admin_page_path(page)) }, separator) %>
+      <%= safe_join(trail.map { |page| direct_link_id(page) }, separator) %>
     </p>
   </div>
 <% end %>
